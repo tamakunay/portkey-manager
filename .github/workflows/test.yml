@@ -1,0 +1,50 @@
+name: "test"
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  test-tauri:
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [macos-latest, ubuntu-22.04, windows-latest]
+
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: setup node
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      - name: setup rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: install dependencies (ubuntu only)
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+        # Note: Tauri v2 on Ubuntu 22.04 uses libwebkit2gtk-4.1-dev by default now usually, but kept 4.0 sometimes.
+        # Checking modern defaults -> v2 usually requires 4.1.
+
+      - name: install pnpm
+        run: npm install -g pnpm
+
+      - name: install frontend dependencies
+        run: pnpm install
+
+      - name: build frontend
+        run: pnpm build
+
+      - name: cargo check
+        run: cargo check
+        working-directory: src-tauri
+        
+      - name: cargo test
+        run: cargo test
+        working-directory: src-tauri

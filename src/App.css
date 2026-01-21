@@ -1,0 +1,160 @@
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: flex-start;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+/* --- Design System & Global Utilities --- */
+:root {
+  --bg-color: #242424;
+  --modal-bg: #2a2a2a;
+  --input-bg: #333;
+  --text-main: rgba(255, 255, 255, 0.87);
+  --text-muted: #ccc;
+  
+  --primary-color: #646cff;
+  --primary-hover: #535bf2;
+  
+  --border-color: #555;
+  --border-radius: 8px;
+  --input-radius: 4px;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0,0,0,0.5); /* Matching TunnelForm's simpler overlay, but can stay slightly blurred if desired. Sticking to simple for consistency with TunnelForm which had 0.5 opacity */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+}
+
+/* Modal Content (Standardized) */
+.modal-content {
+  background-color: var(--modal-bg);
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  width: 90%;
+  max-width: 400px; /* Matching TunnelForm */
+  border: 1px solid #444;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  animation: modal-pop 0.15s ease-out;
+}
+
+@keyframes modal-pop {
+  from { transform: scale(0.98); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Headings */
+.modal-content h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+/* Form Groups & Inputs */
+.form-group {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.6rem;
+    border-radius: var(--input-radius);
+    border: 1px solid var(--border-color);
+    background-color: var(--input-bg);
+    color: white;
+    font-size: 0.95rem;
+    box-sizing: border-box; /* Crucial for width: 100% */
+    transition: border-color 0.2s;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* Actions Row */
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+/* Button Variants */
+.btn-secondary {
+    background: transparent;
+    border: 1px solid #666;
+    color: var(--text-main);
+}
+.btn-secondary:hover {
+    border-color: #888;
+    background-color: rgba(255,255,255,0.05);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border: none;
+    color: white;
+}
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
